@@ -1,0 +1,17 @@
+{
+  "title": "Frank's Cookbook",
+  "tagline": "Recipes without the waffle.",
+  "url": "https://frankscookbook.com",
+  "author": "Frank",
+  "nav": [
+    { "label": "Home", "url": "/" },
+    { "label": "All Recipes", "url": "/all-recipes/" },
+    { "label": "Sausage Skills", "url": "/basic-sausage-skills/" },
+    { "label": "Cure Calculator", "url": "/pancetta/" }
+  ],
+  "tekkers": [
+    { "label": "Cooking with Fire", "image": "fire.jpg", "url": "/category/bbq/" },
+    { "label": "Curing with Salt", "image": "charcuterie.jpg", "url": "/category/curing/" },
+    { "label": "Sausage Making", "image": "sausage.jpg", "url": "/basic-sausage-skills/" }
+  ]
+}

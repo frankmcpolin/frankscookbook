@@ -1,0 +1,125 @@
+---
+layout: base.njk
+---
+<article class="recipe">
+  <header class="wrap narrow recipe-header">
+    {%- if categories.length %}
+    <p class="card-categories">
+      {%- for category in categories %}
+      <a href="/category/{{ category | slug }}/">{{ category }}</a>
+      {%- endfor %}
+    </p>
+    {%- endif %}
+    <h1>{{ title }}</h1>
+    <p class="recipe-date"><time datetime="{{ page.date | isoDate }}">{{ page.date | niceDate }}</time></p>
+  </header>
+
+  {%- if image %}
+  <div class="wrap recipe-hero">
+    <img src="/images/{{ image }}" alt="{{ title }}" width="1200" height="675">
+  </div>
+  {%- endif %}
+
+  <div class="wrap narrow prose recipe-intro">
+    {{ content | safe }}
+  </div>
+
+  {%- if ingredients or method %}
+  <section class="wrap narrow">
+    <div class="recipe-card" id="recipe">
+      <div class="recipe-card-head">
+        <div>
+          <h2>{{ title }}</h2>
+          {%- if summary %}
+          <p class="recipe-summary">{{ summary | mdInline | safe }}</p>
+          {%- endif %}
+        </div>
+        <button type="button" class="print-button" data-print>Print</button>
+      </div>
+
+      {%- if times or serves or makes or course or style or calories %}
+      <dl class="recipe-facts">
+        {%- for label, time in times %}
+        <div><dt>{{ label }}</dt><dd>{{ time }}</dd></div>
+        {%- endfor %}
+        {%- if serves %}<div><dt>Serves</dt><dd>{{ serves }}</dd></div>{% endif %}
+        {%- if makes %}<div><dt>Makes</dt><dd>{{ makes }}</dd></div>{% endif %}
+        {%- if course %}<div><dt>Course</dt><dd>{{ course }}</dd></div>{% endif %}
+        {%- if style %}<div><dt>Style</dt><dd>{{ style }}</dd></div>{% endif %}
+        {%- if calories %}<div><dt>Calories</dt><dd>{{ calories }}</dd></div>{% endif %}
+      </dl>
+      {%- endif %}
+
+      <div class="recipe-columns">
+        <div class="recipe-side">
+          {%- if ingredients %}
+          <h3>Ingredients</h3>
+          <ul class="ingredients">
+            {%- for ingredient in ingredients %}
+            {%- if ingredient.heading %}
+            <li class="list-heading">{{ ingredient.heading }}</li>
+            {%- else %}
+            <li>
+              <label>
+                <input type="checkbox">
+                <span>
+                  {%- if ingredient.qty %}<strong>{{ ingredient.qty }}</strong> {% endif %}{{ ingredient.item or ingredient }}
+                  {%- if ingredient.note %} <em class="ingredient-note">{{ ingredient.note | mdInline | safe }}</em>{% endif %}
+                </span>
+              </label>
+            </li>
+            {%- endif %}
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+
+          {%- if equipment %}
+          <h3>Equipment</h3>
+          <ul class="equipment">
+            {%- for item in equipment %}
+            <li>{{ item }}</li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+        </div>
+
+        {%- if method %}
+        <div class="recipe-main">
+          <h3>Method</h3>
+          <ol class="method">
+            {%- for step in method %}
+            {%- if step.heading %}
+            <li class="list-heading">{{ step.heading }}</li>
+            {%- else %}
+            <li>{{ step | mdInline | safe }}</li>
+            {%- endif %}
+            {%- endfor %}
+          </ol>
+        </div>
+        {%- endif %}
+      </div>
+
+      {%- if notes %}
+      <div class="recipe-notes prose">
+        <h3>Notes</h3>
+        {{ notes | md | safe }}
+      </div>
+      {%- endif %}
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if tags.length %}
+  <p class="wrap narrow tag-list">
+    {%- for tag in tags %}
+    <a href="/tag/{{ tag | slug }}/">#{{ tag }}</a>
+    {%- endfor %}
+  </p>
+  {%- endif %}
+</article>
+
+{%- if ingredients %}
+<script type="application/ld+json">
+{{ { title: title, summary: summary, description: description, image: image, serves: serves, makes: makes, tags: tags, ingredients: ingredients, method: method, date: page.date } | recipeSchema(site) | safe }}
+</script>
+{%- endif %}

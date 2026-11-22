@@ -1,0 +1,22 @@
+---
+layout: base.njk
+pagination:
+  data: collections.byTag
+  size: 1
+  alias: group
+  addAllPagesToCollections: true
+permalink: "/tag/{{ group.slug }}/"
+eleventyComputed:
+  title: "{{ group.name }}"
+---
+<header class="wrap page-head">
+  <p class="eyebrow">Tag</p>
+  <h1>#{{ group.name }}</h1>
+</header>
+<section class="wrap section">
+  <div class="card-grid">
+    {%- for recipe in group.recipes %}
+    {% include "card.njk" %}
+    {%- endfor %}
+  </div>
+</section>

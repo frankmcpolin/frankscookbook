@@ -1,0 +1,14 @@
+{
+  "name": "frankscookbook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Frank's Cookbook - recipes without the waffle.",
+  "type": "module",
+  "scripts": {
+    "start": "eleventy --serve --port 8090",
+    "build": "eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.2"
+  }
+}

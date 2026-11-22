@@ -1,0 +1,40 @@
+---
+layout: base.njk
+permalink: /
+---
+{%- set hero = collections.featuredRecipes %}
+{%- if hero.length %}
+<section class="wrap hero">
+  {%- for recipe in hero | limit(3) %}
+  <a class="hero-tile{% if loop.first %} hero-tile-large{% endif %}" href="{{ recipe.url }}">
+    <img src="/images/{{ recipe.data.image }}" alt="" width="1200" height="675"{% if not loop.first %} loading="lazy"{% endif %}>
+    <span class="hero-text">
+      {%- if recipe.data.categories.length %}<span class="hero-category">{{ recipe.data.categories | join(" / ") }}</span>{% endif %}
+      <span class="hero-title">{{ recipe.data.title }}</span>
+    </span>
+  </a>
+  {%- endfor %}
+</section>
+{%- endif %}
+
+<section class="wrap section">
+  <h2 class="section-title">Essential Tekkers</h2>
+  <div class="tekkers">
+    {%- for tile in site.tekkers %}
+    <a class="tekker" href="{{ tile.url }}">
+      <img src="/images/{{ tile.image }}" alt="" loading="lazy" width="990" height="660">
+      <span>{{ tile.label }}</span>
+    </a>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2 class="section-title">Latest Recipes</h2>
+  <div class="card-grid">
+    {%- for recipe in collections.allRecipes | limit(9) %}
+    {% include "card.njk" %}
+    {%- endfor %}
+  </div>
+  <p class="more-link"><a class="button" href="/all-recipes/">See all {{ collections.allRecipes.length }} recipes</a></p>
+</section>

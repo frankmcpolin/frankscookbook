@@ -1,0 +1,46 @@
+---
+layout: base.njk
+---
+<article class="recipe">
+  <header class="wrap narrow recipe-header">
+    <h1>{{ title }}</h1>
+  </header>
+
+  {%- if image %}
+  <div class="wrap recipe-hero">
+    <img src="/images/{{ image }}" alt="{{ title }}" width="1200" height="675">
+  </div>
+  {%- endif %}
+
+  <div class="wrap narrow prose">
+    {{ content | safe }}
+  </div>
+
+  {%- if calculator %}
+  <section class="wrap narrow">
+    <div class="recipe-card calculator" data-calculator>
+      <label class="calculator-weight">
+        <span>{{ calculator.weightLabel or "Meat weight in grams" }}</span>
+        <input type="number" inputmode="decimal" min="0" placeholder="e.g. 1000" data-weight>
+      </label>
+      <table>
+        <thead>
+          <tr><th>Ingredient</th><th>Of meat weight</th><th>Amount</th></tr>
+        </thead>
+        <tbody>
+          {%- for row in calculator.ingredients %}
+          <tr data-percent="{{ row.percent }}">
+            <td>{{ row.item }}</td>
+            <td>{{ row.percent }}%</td>
+            <td data-amount>–</td>
+          </tr>
+          {%- endfor %}
+        </tbody>
+        <tfoot>
+          <tr><td>Total cure</td><td data-total-percent></td><td data-total>–</td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+  {%- endif %}
+</article>

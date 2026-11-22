@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://frankscookbook.com/sitemap.xml

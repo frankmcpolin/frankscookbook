@@ -1,0 +1,22 @@
+---
+layout: base.njk
+title: All Recipes
+permalink: /all-recipes/
+---
+<header class="wrap page-head">
+  <h1>All Recipes</h1>
+  <input class="search" type="search" placeholder="Search recipes…" aria-label="Search recipes" data-search-input>
+  <nav class="chips" aria-label="Categories">
+    {%- for category in collections.byCategory %}
+    <a href="/category/{{ category.slug }}/">{{ category.name }} <span>{{ category.recipes.length }}</span></a>
+    {%- endfor %}
+  </nav>
+</header>
+<section class="wrap section">
+  <div class="card-grid" data-search-list>
+    {%- for recipe in collections.allRecipes %}
+    {% include "card.njk" %}
+    {%- endfor %}
+  </div>
+  <p class="no-results" data-search-empty hidden>No recipes match that search.</p>
+</section>
