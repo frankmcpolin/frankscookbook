@@ -2,23 +2,59 @@
 layout: base.njk
 permalink: /
 ---
-{%- set hero = collections.featuredRecipes %}
-{%- if hero.length %}
-<section class="wrap hero">
-  {%- for recipe in hero | limit(3) %}
-  <a class="hero-tile{% if loop.first %} hero-tile-large{% endif %}" href="{{ recipe.url }}">
+{%- set slides = collections.featuredRecipes | limit(3) %}
+{%- if not slides.length %}{% set slides = collections.allRecipes | limit(3) %}{% endif %}
+<section class="masthead" data-masthead aria-label="Featured recipes">
+  {%- for recipe in slides %}
+  <a class="masthead-slide{% if loop.first %} is-active{% endif %}" href="{{ recipe.url }}" data-slide{% if not loop.first %} tabindex="-1"{% endif %}>
     <img src="/images/{{ recipe.data.image }}" alt="" width="1200" height="675"{% if not loop.first %} loading="lazy"{% endif %}>
-    <span class="hero-text">
-      {%- if recipe.data.categories.length %}<span class="hero-category">{{ recipe.data.categories | join(" / ") }}</span>{% endif %}
-      <span class="hero-title">{{ recipe.data.title }}</span>
+    <span class="wrap masthead-caption">
+      {%- if recipe.data.categories.length %}<span class="masthead-category">{{ recipe.data.categories | join(" / ") }}</span>{% endif %}
+      <span class="masthead-title">{{ recipe.data.title }}</span>
     </span>
   </a>
   {%- endfor %}
+  <div class="wrap masthead-picker-wrap">
+    <ol class="masthead-picker">
+      {%- for recipe in slides %}
+      <li{% if loop.first %} class="is-active"{% endif %} data-pick>
+        <a href="{{ recipe.url }}">
+          <span class="masthead-pick-title">{{ recipe.data.title }}</span>
+          {%- if recipe.data.categories.length %}<span class="masthead-pick-category">{{ recipe.data.categories | join(" / ") }}</span>{% endif %}
+        </a>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
 </section>
-{%- endif %}
+
+<nav class="category-bar" aria-label="Recipe categories">
+  <ul class="wrap">
+    {%- for link in site.categoryLinks %}
+    <li>
+      <a href="{{ link.url }}">
+        <img src="/images/{{ link.image }}" alt="" width="300" height="300">
+        <span>{{ link.label }}</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+</nav>
+
+<section class="wrap section category-bar-next">
+  <div class="section-head">
+    <h2>Latest recipes</h2>
+    <a href="/all-recipes/">All {{ collections.allRecipes.length }} recipes</a>
+  </div>
+  <ul class="counter">
+    {%- for recipe in collections.allRecipes | limit(6) %}
+    {% include "row.njk" %}
+    {%- endfor %}
+  </ul>
+</section>
 
 <section class="wrap section">
-  <h2 class="section-title">Essential Tekkers</h2>
+  <h2>Essential tekkers</h2>
   <div class="tekkers">
     {%- for tile in site.tekkers %}
     <a class="tekker" href="{{ tile.url }}">
@@ -27,14 +63,4 @@ permalink: /
     </a>
     {%- endfor %}
   </div>
-</section>
-
-<section class="wrap section">
-  <h2 class="section-title">Latest Recipes</h2>
-  <div class="card-grid">
-    {%- for recipe in collections.allRecipes | limit(9) %}
-    {% include "card.njk" %}
-    {%- endfor %}
-  </div>
-  <p class="more-link"><a class="button" href="/all-recipes/">See all {{ collections.allRecipes.length }} recipes</a></p>
 </section>

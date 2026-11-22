@@ -18,7 +18,7 @@
   <link rel="icon" href="/images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
   {%- block head %}{% endblock %}
 </head>
@@ -42,12 +42,12 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
+      <p class="footer-line">{{ site.tagline }}</p>
       <nav class="footer-categories" aria-label="Categories">
         {%- for category in collections.byCategory %}
         <a href="/category/{{ category.slug }}/">{{ category.name }}</a>
         {%- endfor %}
       </nav>
-      <p>{{ site.title }} – {{ site.tagline }}</p>
     </div>
   </footer>
   <script src="/js/site.js" defer></script>

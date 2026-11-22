@@ -45,3 +45,40 @@ for (const calculator of document.querySelectorAll("[data-calculator]")) {
     totalCell.textContent = hasWeight ? formatGrams(total) : "–";
   });
 }
+
+// Home page masthead: three featured recipes. Pointing at (or tabbing to) a
+// name in the white panel shows its photo; otherwise they rotate slowly.
+const masthead = document.querySelector("[data-masthead]");
+if (masthead) {
+  const slides = [...masthead.querySelectorAll("[data-slide]")];
+  const picks = [...masthead.querySelectorAll("[data-pick]")];
+  let activeIndex = 0;
+  let timer = null;
+
+  const show = (index) => {
+    activeIndex = index;
+    slides.forEach((slide, slideIndex) => {
+      slide.classList.toggle("is-active", slideIndex === index);
+      slide.tabIndex = slideIndex === index ? 0 : -1;
+    });
+    picks.forEach((pick, pickIndex) => pick.classList.toggle("is-active", pickIndex === index));
+  };
+
+  const stop = () => clearInterval(timer);
+  const start = () => {
+    stop();
+    if (slides.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      timer = setInterval(() => show((activeIndex + 1) % slides.length), 6000);
+    }
+  };
+
+  picks.forEach((pick, index) => {
+    pick.addEventListener("mouseenter", () => show(index));
+    pick.addEventListener("focusin", () => show(index));
+  });
+  masthead.addEventListener("mouseenter", stop);
+  masthead.addEventListener("mouseleave", start);
+  masthead.addEventListener("focusin", stop);
+  masthead.addEventListener("focusout", start);
+  start();
+}

@@ -71,6 +71,9 @@ export default function (eleventyConfig) {
     return text.slice(0, text.lastIndexOf(" ", length)) + " …";
   });
 
+  // The time shown beside a recipe in lists: its total, if it has one.
+  eleventyConfig.addFilter("headlineTime", (times) => times?.Total ?? "");
+
   // Structured data that lets search engines show the recipe properly.
   eleventyConfig.addFilter("recipeSchema", (recipe, site) => {
     const schema = {

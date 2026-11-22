@@ -1,8 +1,8 @@
 ---
 layout: base.njk
 ---
-<article class="recipe">
-  <header class="wrap narrow recipe-header">
+<article>
+  <header class="wrap recipe-header">
     <h1>{{ title }}</h1>
   </header>
 
@@ -12,16 +12,18 @@ layout: base.njk
   </div>
   {%- endif %}
 
-  <div class="wrap narrow prose">
-    {{ content | safe }}
+  <div class="wrap">
+    <div class="prose">
+      {{ content | safe }}
+    </div>
   </div>
 
   {%- if calculator %}
-  <section class="wrap narrow">
-    <div class="recipe-card calculator" data-calculator>
+  <section class="wrap">
+    <div class="ticket calculator" data-calculator>
       <label class="calculator-weight">
         <span>{{ calculator.weightLabel or "Meat weight in grams" }}</span>
-        <input type="number" inputmode="decimal" min="0" placeholder="e.g. 1000" data-weight>
+        <input type="number" inputmode="decimal" min="0" placeholder="1000" data-weight>
       </label>
       <table>
         <thead>

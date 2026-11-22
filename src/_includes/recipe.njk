@@ -1,17 +1,13 @@
 ---
 layout: base.njk
 ---
-<article class="recipe">
-  <header class="wrap narrow recipe-header">
-    {%- if categories.length %}
-    <p class="card-categories">
-      {%- for category in categories %}
-      <a href="/category/{{ category | slug }}/">{{ category }}</a>
-      {%- endfor %}
+<article>
+  <header class="wrap recipe-header">
+    <p class="recipe-meta">
+      {%- for category in categories %}<a href="/category/{{ category | slug }}/">{{ category }}</a>, {% endfor %}
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | niceDate }}</time>
     </p>
-    {%- endif %}
     <h1>{{ title }}</h1>
-    <p class="recipe-date"><time datetime="{{ page.date | isoDate }}">{{ page.date | niceDate }}</time></p>
   </header>
 
   {%- if image %}
@@ -20,25 +16,27 @@ layout: base.njk
   </div>
   {%- endif %}
 
-  <div class="wrap narrow prose recipe-intro">
-    {{ content | safe }}
+  <div class="wrap">
+    <div class="prose recipe-intro">
+      {{ content | safe }}
+    </div>
   </div>
 
   {%- if ingredients or method %}
-  <section class="wrap narrow">
-    <div class="recipe-card" id="recipe">
-      <div class="recipe-card-head">
+  <section class="wrap">
+    <div class="ticket" id="recipe">
+      <div class="ticket-head">
         <div>
           <h2>{{ title }}</h2>
           {%- if summary %}
-          <p class="recipe-summary">{{ summary | mdInline | safe }}</p>
+          <p class="ticket-summary">{{ summary | mdInline | safe }}</p>
           {%- endif %}
         </div>
-        <button type="button" class="print-button" data-print>Print</button>
+        <button type="button" class="print-button" data-print>Print recipe</button>
       </div>
 
       {%- if times or serves or makes or course or style or calories %}
-      <dl class="recipe-facts">
+      <dl class="facts">
         {%- for label, time in times %}
         <div><dt>{{ label }}</dt><dd>{{ time }}</dd></div>
         {%- endfor %}
@@ -50,8 +48,8 @@ layout: base.njk
       </dl>
       {%- endif %}
 
-      <div class="recipe-columns">
-        <div class="recipe-side">
+      <div class="ticket-columns">
+        <div>
           {%- if ingredients %}
           <h3>Ingredients</h3>
           <ul class="ingredients">
@@ -84,7 +82,7 @@ layout: base.njk
         </div>
 
         {%- if method %}
-        <div class="recipe-main">
+        <div>
           <h3>Method</h3>
           <ol class="method">
             {%- for step in method %}
@@ -100,7 +98,7 @@ layout: base.njk
       </div>
 
       {%- if notes %}
-      <div class="recipe-notes prose">
+      <div class="ticket-notes">
         <h3>Notes</h3>
         {{ notes | md | safe }}
       </div>
@@ -110,7 +108,7 @@ layout: base.njk
   {%- endif %}
 
   {%- if tags.length %}
-  <p class="wrap narrow tag-list">
+  <p class="wrap tag-list">
     {%- for tag in tags %}
     <a href="/tag/{{ tag | slug }}/">#{{ tag }}</a>
     {%- endfor %}

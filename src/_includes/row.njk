@@ -1,0 +1,14 @@
+{#- One recipe line in a list. Expects a variable called "recipe". -#}
+<li class="counter-row" data-search="{{ recipe.data.title | lower }} {{ recipe.data.categories | join(' ') | lower }} {{ recipe.data.tags | join(' ') | lower }}">
+  <a class="counter-photo" href="{{ recipe.url }}" tabindex="-1" aria-hidden="true">
+    {%- if recipe.data.image %}
+    <img src="/images/{{ recipe.data.image }}" alt="" loading="lazy" width="1200" height="675">
+    {%- endif %}
+  </a>
+  <h3 class="counter-title"><a href="{{ recipe.url }}">{{ recipe.data.title }}</a></h3>
+  <p class="counter-teaser">
+    {%- for category in recipe.data.categories %}<a href="/category/{{ category | slug }}/">{{ category }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+    {%- if recipe.data.categories.length %}. {% endif %}{{ recipe | teaser(110) }}
+  </p>
+  <span class="counter-time">{{ recipe.data.times | headlineTime }}</span>
+</li>

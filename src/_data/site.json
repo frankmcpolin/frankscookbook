@@ -4,14 +4,67 @@
   "url": "https://frankscookbook.com",
   "author": "Frank",
   "nav": [
-    { "label": "Home", "url": "/" },
-    { "label": "All Recipes", "url": "/all-recipes/" },
-    { "label": "Sausage Skills", "url": "/basic-sausage-skills/" },
-    { "label": "Cure Calculator", "url": "/pancetta/" }
+    {
+      "label": "Recipes",
+      "url": "/all-recipes/"
+    },
+    {
+      "label": "Sausage skills",
+      "url": "/basic-sausage-skills/"
+    },
+    {
+      "label": "Cure calculator",
+      "url": "/pancetta/"
+    }
   ],
   "tekkers": [
-    { "label": "Cooking with Fire", "image": "fire.jpg", "url": "/category/bbq/" },
-    { "label": "Curing with Salt", "image": "charcuterie.jpg", "url": "/category/curing/" },
-    { "label": "Sausage Making", "image": "sausage.jpg", "url": "/basic-sausage-skills/" }
+    {
+      "label": "Cooking with fire",
+      "image": "fire.jpg",
+      "url": "/category/bbq/"
+    },
+    {
+      "label": "Curing with salt",
+      "image": "charcuterie.jpg",
+      "url": "/category/curing/"
+    },
+    {
+      "label": "Sausage making",
+      "image": "sausage.jpg",
+      "url": "/basic-sausage-skills/"
+    }
+  ],
+  "intro": "BBQ, home curing and sausage making, written down so I can find them again.",
+  "categoryLinks": [
+    {
+      "label": "BBQ",
+      "image": "fire.jpg",
+      "url": "/category/bbq/"
+    },
+    {
+      "label": "Curing",
+      "image": "charcuterie.jpg",
+      "url": "/category/curing/"
+    },
+    {
+      "label": "Sausages",
+      "image": "sausage.jpg",
+      "url": "/category/sausages/"
+    },
+    {
+      "label": "Rubs",
+      "image": "rubs.jpg",
+      "url": "/category/rubs/"
+    },
+    {
+      "label": "Sides",
+      "image": "slaw.jpg",
+      "url": "/category/sides/"
+    },
+    {
+      "label": "Vegetarian",
+      "image": "veggies.jpg",
+      "url": "/category/vegetarian/"
+    }
   ]
 }

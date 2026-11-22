@@ -10,13 +10,13 @@ eleventyComputed:
   title: "{{ group.name }}"
 ---
 <header class="wrap page-head">
-  <p class="eyebrow">Tag</p>
-  <h1>#{{ group.name }}</h1>
+  <p class="kind">Tag</p>
+  <h1>{{ group.name }}</h1>
 </header>
 <section class="wrap section">
-  <div class="card-grid">
+  <ul class="counter">
     {%- for recipe in group.recipes %}
-    {% include "card.njk" %}
+    {% include "row.njk" %}
     {%- endfor %}
-  </div>
+  </ul>
 </section>
