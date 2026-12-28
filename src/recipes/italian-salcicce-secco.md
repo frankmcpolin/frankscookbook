@@ -1,7 +1,7 @@
 ---
 title: Italian Salcicce Secco
 date: 2022-02-19
-image: italian-sausage-1.jpg
+image: italian-sausage-1.webp
 categories:
   - Curing
   - Sausages

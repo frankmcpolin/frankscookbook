@@ -1,7 +1,7 @@
 ---
 title: Hillbilly Chilli
 date: 2022-02-10
-image: hb-chilli.jpg
+image: hb-chilli.webp
 categories:
   - BBQ
 tags:

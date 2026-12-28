@@ -1,7 +1,7 @@
 ---
 title: FCB House Rub
 date: 2022-03-02
-image: rubs.jpg
+image: rubs.webp
 categories:
   - BBQ
   - Rubs

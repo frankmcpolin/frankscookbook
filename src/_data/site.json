@@ -20,17 +20,17 @@
   "tekkers": [
     {
       "label": "Cooking with fire",
-      "image": "fire.jpg",
+      "image": "fire.webp",
       "url": "/category/bbq/"
     },
     {
       "label": "Curing with salt",
-      "image": "charcuterie.jpg",
+      "image": "charcuterie.webp",
       "url": "/category/curing/"
     },
     {
       "label": "Sausage making",
-      "image": "sausage.jpg",
+      "image": "sausage.webp",
       "url": "/basic-sausage-skills/"
     }
   ],
@@ -38,32 +38,32 @@
   "categoryLinks": [
     {
       "label": "BBQ",
-      "image": "fire.jpg",
+      "image": "fire.webp",
       "url": "/category/bbq/"
     },
     {
       "label": "Curing",
-      "image": "charcuterie.jpg",
+      "image": "charcuterie.webp",
       "url": "/category/curing/"
     },
     {
       "label": "Sausages",
-      "image": "sausage.jpg",
+      "image": "sausage.webp",
       "url": "/category/sausages/"
     },
     {
       "label": "Rubs",
-      "image": "rubs.jpg",
+      "image": "rubs.webp",
       "url": "/category/rubs/"
     },
     {
       "label": "Sides",
-      "image": "slaw.jpg",
+      "image": "slaw.webp",
       "url": "/category/sides/"
     },
     {
       "label": "Vegetarian",
-      "image": "veggies.jpg",
+      "image": "veggies.webp",
       "url": "/category/vegetarian/"
     }
   ]

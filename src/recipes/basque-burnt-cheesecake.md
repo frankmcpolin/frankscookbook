@@ -1,7 +1,7 @@
 ---
 title: Basque Burnt Cheesecake
 date: 2023-05-20
-image: basque-la-vina.jpg
+image: basque-la-vina.webp
 categories: []
 tags:
   - cheesecake
@@ -58,4 +58,4 @@ This video pretty much sums it up: [cheesecake heaven](https://www.youtube.com/w
 
 I'm not sure what their secret is, they are obviously not telling anyone. I'm sure the real thing is still better but this is about as close as I can get…
 
-![Basque Burnt Cheesecake](/images/basque-cheesecake.jpg)
+![Basque Burnt Cheesecake](/images/basque-cheesecake.webp)

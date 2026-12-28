@@ -1,7 +1,7 @@
 ---
 title: Devilled Chicken Livers with Brandy
 date: 2023-12-27
-image: devilled-chicken-livers.jpg
+image: devilled-chicken-livers.webp
 categories: []
 tags:
   - bacon

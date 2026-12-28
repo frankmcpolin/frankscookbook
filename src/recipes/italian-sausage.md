@@ -1,7 +1,7 @@
 ---
 title: Italian Sausage
 date: 2022-02-19
-image: italian-sausage-2.jpg
+image: italian-sausage-2.webp
 categories:
   - Sausages
 tags:

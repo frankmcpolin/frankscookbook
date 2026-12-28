@@ -1,6 +1,6 @@
 ---
 title: Basic Sausage Skills
-image: sausage.jpg
+image: sausage.webp
 description: Tips and tricks for the home sausage maker.
 ---
 

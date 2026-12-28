@@ -1,7 +1,7 @@
 ---
 title: FCB Chilli Seasoning
 date: 2023-12-27
-image: rubs.jpg
+image: rubs.webp
 categories:
   - BBQ
   - Rubs

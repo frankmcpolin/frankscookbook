@@ -1,7 +1,7 @@
 ---
 title: Salt Beef & Pastrami
 date: 2022-02-07
-image: pastrami-1.jpg
+image: pastrami-1.webp
 categories:
   - Curing
 tags:

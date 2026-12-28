@@ -1,7 +1,7 @@
 ---
 title: Smoked Beef Ribs
 date: 2022-02-10
-image: smoked-beef-ribs.jpg
+image: smoked-beef-ribs.webp
 categories:
   - BBQ
 tags:

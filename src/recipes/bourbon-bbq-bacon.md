@@ -1,7 +1,7 @@
 ---
 title: Bourbon BBQ Bacon
 date: 2022-02-08
-image: maple-bacon-1.jpg
+image: maple-bacon-1.webp
 categories:
   - Curing
 tags:

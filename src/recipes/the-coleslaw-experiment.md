@@ -1,7 +1,7 @@
 ---
 title: The Coleslaw Experiment
 date: 2023-04-16
-image: slaw.jpg
+image: slaw.webp
 categories:
   - Sides
   - Vegetarian

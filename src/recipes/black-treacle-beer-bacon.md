@@ -1,7 +1,7 @@
 ---
 title: Black Treacle & Beer Bacon
 date: 2022-02-07
-image: treacle-beer-bacon-1.jpg
+image: treacle-beer-bacon-1.webp
 categories:
   - Curing
 tags:

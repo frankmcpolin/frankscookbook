@@ -9,7 +9,8 @@ developer: explain changes in plain English and do the edits for him.
 - `src/recipes/*.md` — one file per recipe. The file name is the web address
   (`smoked-beef-ribs.md` becomes `/smoked-beef-ribs/`).
 - `src/pages/*.md` — standalone pages (sausage skills, the cure calculator).
-- `src/images/` — every photo. Recipes refer to them by file name only.
+- `src/images/` — every photo, always WebP (see Photos). Recipes refer to
+  them by file name only.
 - `src/_data/site.json` — site title, tagline, the menu, the round category
   links under the home page masthead (`categoryLinks`: add one here, with a
   photo, when a new category is created), and the three "Essential Tekkers"
@@ -28,7 +29,7 @@ the recipe's details; everything below is the intro text in Markdown.
 ---
 title: Smoked Beef Ribs
 date: 2022-02-10            # controls the order (newest first)
-image: smoked-beef-ribs.jpg # a file in src/images, ideally 1200 x 675
+image: smoked-beef-ribs.webp # a file in src/images, ideally 1200 x 675
 categories: [BBQ]           # shown in the menu chips and footer
 tags: [beef, low & slow]
 featured: true              # optional: one of the 3 recipes in the home page masthead
@@ -69,14 +70,23 @@ categories and tags exactly as they already appear so they group together.
 
 ## Photos
 
-Put the photo in `src/images/` with a plain lower-case name. Resize to 1200
-pixels wide and keep it under about 300 KB before adding it:
+Every photo on the site is WebP. When Frank supplies a photo in any other
+format (JPEG, PNG, HEIC), convert it to WebP as part of adding it, without
+being asked, and do not keep the original in the repo. A photo that arrives
+as WebP is used as it is. The only exceptions are the logo (`fcb-logo.png`)
+and `favicon.svg`.
+
+Give the file a plain lower-case name in `src/images/`, about 1200 to 1600
+pixels wide and under about 400 KB:
 
 ```bash
-sips -Z 1200 src/images/my-photo.jpg
+cwebp -q 80 -resize 1600 0 my-photo.jpg -o src/images/my-photo.webp
 ```
 
-Inside intro text, use `![Description](/images/my-photo.jpg)`.
+Leave out `-resize 1600 0` if the photo is already narrower than that.
+`cwebp` comes from Homebrew (`brew install webp`).
+
+Inside intro text, use `![Description](/images/my-photo.webp)`.
 
 ## The cure calculator
 
@@ -114,7 +124,7 @@ the top of `src/css/site.css`; keep new pages inside that system.
 ## Rules
 
 - Always write links and image paths from the site root (`/all-recipes/`,
-  `/images/x.jpg`). The build adjusts them for wherever the site is hosted.
+  `/images/x.webp`). The build adjusts them for wherever the site is hosted.
 - Keep existing web addresses: don't rename recipe files that are already
   published, as other sites and search engines link to them.
 - Frank's writing voice is his own. Fix obvious typos only when asked.

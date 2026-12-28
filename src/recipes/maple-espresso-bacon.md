@@ -1,7 +1,7 @@
 ---
 title: Maple Espresso Bacon
 date: 2022-02-08
-image: maple-espresso-bacon-1.jpg
+image: maple-espresso-bacon-1.webp
 categories:
   - Curing
 tags:

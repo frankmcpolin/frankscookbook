@@ -1,7 +1,7 @@
 ---
 title: Home Cured Pancetta
 date: 2022-02-07
-image: pancetta.jpg
+image: pancetta.webp
 categories:
   - Curing
 tags:

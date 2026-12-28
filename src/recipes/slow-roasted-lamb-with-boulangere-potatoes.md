@@ -1,7 +1,7 @@
 ---
 title: Slow Roasted Lamb with Boulangère Potatoes
 date: 2026-11-22
-image: sunday-roast.jpg
+image: slow-roasted-lamb.webp
 categories: []
 tags:
   - lamb
