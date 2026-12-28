@@ -4,6 +4,7 @@ permalink: /
 ---
 {%- set slides = collections.featuredRecipes | limit(3) %}
 {%- if not slides.length %}{% set slides = collections.allRecipes | limit(3) %}{% endif %}
+<h1 class="visually-hidden">{{ site.title }} – {{ site.tagline }}</h1>
 <section class="masthead" data-masthead aria-label="Featured recipes">
   {%- for recipe in slides %}
   <a class="masthead-slide{% if loop.first %} is-active{% endif %}" href="{{ recipe.url }}" data-slide{% if not loop.first %} tabindex="-1"{% endif %}>
